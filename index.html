@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Vencimientos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__contenido">
+      <h1>Control de Vencimientos</h1>
+      <p class="header__subtitulo">Gestioná tus productos y recibí alertas antes de su vencimiento.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- Contadores -->
+    <section class="contadores" aria-label="Resumen de productos">
+      <div class="tarjeta tarjeta--total">
+        <span class="tarjeta__numero" id="contadorTotal">0</span>
+        <span class="tarjeta__etiqueta">Total de productos</span>
+      </div>
+      <div class="tarjeta tarjeta--proximos">
+        <span class="tarjeta__numero" id="contadorProximos">0</span>
+        <span class="tarjeta__etiqueta">Próximos a vencer</span>
+      </div>
+      <div class="tarjeta tarjeta--vencidos">
+        <span class="tarjeta__numero" id="contadorVencidos">0</span>
+        <span class="tarjeta__etiqueta">Vencidos</span>
+      </div>
+    </section>
+
+    <!-- Formulario de registro -->
+    <section class="panel" aria-label="Registrar producto">
+      <h2 class="panel__titulo">Registrar producto</h2>
+      <form id="formProducto" class="formulario" novalidate>
+
+        <div class="campo">
+          <label for="nombre">Nombre del producto</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: Leche Entera 1L">
+          <span class="campo__error" id="errorNombre"></span>
+        </div>
+
+        <div class="campo">
+          <label for="codigoUPC">Código UPC</label>
+          <input type="text" id="codigoUPC" name="codigoUPC" placeholder="Ej: 7791234567890" inputmode="numeric">
+          <span class="campo__error" id="errorUPC"></span>
+        </div>
+
+        <div class="campo">
+          <label for="cantidad">Cantidad</label>
+          <input type="number" id="cantidad" name="cantidad" placeholder="Ej: 10" min="1" step="1">
+          <span class="campo__error" id="errorCantidad"></span>
+        </div>
+
+        <div class="campo">
+          <label for="fechaVencimiento">Fecha de vencimiento</label>
+          <input type="date" id="fechaVencimiento" name="fechaVencimiento">
+          <span class="campo__error" id="errorFecha"></span>
+        </div>
+
+        <div class="campo">
+          <label for="sector">Sector</label>
+          <select id="sector" name="sector">
+            <option value="">Seleccioná un sector</option>
+            <option value="Depósito">Depósito</option>
+            <option value="Heladera">Heladera</option>
+            <option value="Freezer">Freezer</option>
+            <option value="Góndola">Góndola</option>
+            <option value="Almacén">Almacén</option>
+          </select>
+          <span class="campo__error" id="errorSector"></span>
+        </div>
+
+        <button type="submit" class="boton boton--primario">Registrar producto</button>
+      </form>
+    </section>
+
+    <!-- Buscador y filtros -->
+    <section class="panel" aria-label="Buscar y filtrar productos">
+      <div class="herramientas">
+        <div class="campo campo--buscador">
+          <label for="buscador">Buscar producto</label>
+          <input type="text" id="buscador" placeholder="Buscar por nombre, UPC o sector...">
+        </div>
+
+        <div class="filtros" role="group" aria-label="Filtrar por estado">
+          <button class="boton-filtro boton-filtro--activo" data-filtro="todos">Todos</button>
+          <button class="boton-filtro" data-filtro="vigente">Vigentes</button>
+          <button class="boton-filtro" data-filtro="proximo">Próximos a vencer</button>
+          <button class="boton-filtro" data-filtro="vencido">Vencidos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listado de productos -->
+    <section class="panel" aria-label="Listado de productos">
+      <h2 class="panel__titulo">Productos registrados</h2>
+
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Código UPC</th>
+              <th>Cantidad</th>
+              <th>Fecha de vencimiento</th>
+              <th>Sector</th>
+              <th>Días restantes</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTabla">
+
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mensaje-vacio" id="mensajeVacio">No hay productos que coincidan con la búsqueda.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Control de Vencimientos &mdash;</p>
+  </footer>
+
+  <!-- SweetAlert2 (librería externa para notificaciones y confirmaciones) -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

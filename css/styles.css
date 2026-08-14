@@ -1,0 +1,352 @@
+/* ============================
+   VARIABLES Y BASE
+============================ */
+:root {
+  --color-blanco: #bbb9b9;
+  --color-fondo: #03182e;
+  --color-gris-oscuro: #000207;
+  --color-gris-medio: #000103;
+  --color-gris-claro: #000308;
+
+  --color-azul: #2ceb25;
+  --color-azul-oscuro: #194e0f;
+
+  --color-rojo: #dc2626;
+  --color-rojo-fondo: #fde8e8;
+
+  --color-naranja: #f59e0b;
+  --color-naranja-fondo: #fef3c7;
+
+  --color-verde: #16a34a;
+  --color-verde-fondo: #e6f7ec;
+
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --radio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-gris-oscuro);
+  line-height: 1.5;
+}
+
+/* ============================
+   ENCABEZADO
+============================ */
+.header {
+  background-color: var(--color-gris-oscuro);
+  color: var(--color-blanco);
+  padding: 2.5rem 1.5rem;
+}
+
+.header__contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header h1 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.9rem;
+}
+
+.header__subtitulo {
+  margin: 0;
+  color: #03479b;
+  font-size: 1rem;
+}
+
+/* ============================
+   CONTENEDOR PRINCIPAL
+============================ */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ============================
+   CONTADORES
+============================ */
+.contadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.2rem 1.5rem;
+  border-left: 5px solid var(--color-azul);
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta__numero {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.tarjeta__etiqueta {
+  color: var(--color-gris-medio);
+  font-size: 0.9rem;
+}
+
+.tarjeta--proximos {
+  border-left-color: var(--color-naranja);
+}
+
+.tarjeta--vencidos {
+  border-left-color: var(--color-rojo);
+}
+
+/* ============================
+   PANELES
+============================ */
+.panel {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+}
+
+.panel__titulo {
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+  font-size: 1.2rem;
+  color: var(--color-gris-oscuro);
+}
+
+/* ============================
+   FORMULARIO
+============================ */
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-gris-oscuro);
+}
+
+.campo input,
+.campo select {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--color-gris-claro);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background-color: var(--color-blanco);
+  color: var(--color-gris-oscuro);
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--color-azul);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.campo__error {
+  color: var(--color-rojo);
+  font-size: 0.82rem;
+  min-height: 1.1em;
+}
+
+.formulario .boton {
+  align-self: end;
+}
+
+/* ============================
+   BOTONES
+============================ */
+.boton {
+  border: none;
+  border-radius: 6px;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.boton--primario {
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
+}
+
+.boton--primario:hover {
+  background-color: var(--color-azul-oscuro);
+}
+
+.boton--eliminar {
+  background-color: var(--color-rojo-fondo);
+  color: var(--color-rojo);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.boton--eliminar:hover {
+  background-color: #f8caca;
+}
+
+/* ============================
+   BUSCADOR Y FILTROS
+============================ */
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.campo--buscador {
+  flex: 1 1 260px;
+}
+
+.campo--buscador input {
+  width: 100%;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.boton-filtro {
+  border: 1px solid var(--color-gris-claro);
+  background-color: var(--color-blanco);
+  color: var(--color-gris-oscuro);
+  border-radius: 20px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.boton-filtro:hover {
+  border-color: var(--color-azul);
+}
+
+.boton-filtro--activo {
+  background-color: var(--color-azul);
+  border-color: var(--color-azul);
+  color: var(--color-blanco);
+}
+
+/* ============================
+   TABLA
+============================ */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabla th,
+.tabla td {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--color-gris-claro);
+  white-space: nowrap;
+}
+
+.tabla th {
+  color: var(--color-gris-medio);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tabla tbody tr:hover {
+  background-color: var(--color-fondo);
+}
+
+.mensaje-vacio {
+  display: none;
+  text-align: center;
+  color: var(--color-gris-medio);
+  padding: 1.5rem 0 0.5rem 0;
+}
+
+/* Estados */
+.estado {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.estado--vigente {
+  background-color: var(--color-verde-fondo);
+  color: var(--color-verde);
+}
+
+.estado--proximo {
+  background-color: var(--color-naranja-fondo);
+  color: var(--color-naranja);
+}
+
+.estado--hoy {
+  background-color: var(--color-naranja-fondo);
+  color: #b45309;
+}
+
+.estado--vencido {
+  background-color: var(--color-rojo-fondo);
+  color: var(--color-rojo);
+}
+
+/* ============================
+   FOOTER
+============================ */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--color-gris-medio);
+  font-size: 0.85rem;
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 640px) {
+  .header {
+    padding: 1.8rem 1.2rem;
+  }
+
+  .formulario .boton {
+    width: 100%;
+  }
+
+  .herramientas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
